@@ -34,7 +34,9 @@
     <style id="uenmer-iphone">
       /* Ajustes para que en iPhone (agregada a inicio) se comporte como app */
       html, body { background: #00227E; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
-      html, body, #root { height: 100%; height: 100dvh; }
+      html, body { height: 100%; margin: 0; }
+      /* La app ocupa exactamente la pantalla real (evita el espacio vacío abajo en iPhone desde el ícono de inicio) */
+      #root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: auto !important; }
       * { -webkit-tap-highlight-color: transparent; }
       body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
       input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
