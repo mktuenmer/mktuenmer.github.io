@@ -3,74 +3,62 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
     <title>UENMER</title>
+    <meta name="description" content="App oficial de la Unidad Educativa Nuestro Mundo Eco Río (Riobamba)" />
     <meta name="theme-color" content="#00227E" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="UENMER" />
-    <meta name="format-detection" content="telephone=no" />
-    <link rel="apple-touch-icon" href="/icono-180.png" />
+    <meta name="application-name" content="UENMER" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.json" />
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
+      /* iPhone (agregada a inicio): 100% de alto queda más corto que la pantalla y deja ver el fondo azul
+         como una franja bajo la barra de íconos. Se fija la app a los cuatro bordes reales de la pantalla. */
+      html, body { margin: 0; padding: 0; height: 100%; background: #00227E; overscroll-behavior: none; }
+      body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; }
+      #root { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; }
     </style>
-    <style id="uenmer-iphone">
-      /* Ajustes para que en iPhone (agregada a inicio) se comporte como app */
-      html, body { background: #00227E; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
-      html, body { height: 100%; margin: 0; }
-      /* La app ocupa exactamente la pantalla real (evita el espacio vacío abajo en iPhone desde el ícono de inicio) */
-      #root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: auto !important; }
-      * { -webkit-tap-highlight-color: transparent; }
-      body { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
-      input, textarea, [contenteditable="true"] { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
-      #aviso-instalar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 99999;
-        background: #fff; color: #0B1530; border-radius: 16px; padding: 14px 44px 14px 14px; box-shadow: 0 8px 30px rgba(0,22,57,.35);
-        font: 500 14px/1.4 -apple-system, system-ui, sans-serif; display: none; }
-      #aviso-instalar b { color: #00227E; }
-      #aviso-instalar button { position: absolute; top: 8px; right: 8px; border: 0; background: #EEF0F6; color: #00227E;
-        width: 28px; height: 28px; border-radius: 14px; font-size: 16px; line-height: 28px; padding: 0; }
-      #aviso-instalar .flecha { display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
-    </style>
-  <link rel="icon" href="/favicon.ico"/></head>
-
-  <body style="background:#00227E">
-    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
-    <noscript> You need to enable JavaScript to run this app. </noscript>
-    <!-- The root element for your Expo app. -->
+  <meta name="theme-color" content="#00227E">
+<link rel="icon" href="/favicon.ico"/></head>
+  <body>
+    <noscript>Activa JavaScript para usar la app UENMER.</noscript>
     <div id="root"></div>
-    <div id="aviso-instalar" role="dialog" aria-label="Instalar UENMER">
-      <button type="button" aria-label="Cerrar" onclick="document.getElementById('aviso-instalar').style.display='none';try{localStorage.setItem('uenmer-aviso-instalar','1')}catch(e){}">✕</button>
-      📲 <b>Instala UENMER en tu iPhone:</b> toca
-      <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="#007AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>
-      <b>Compartir</b> y luego <b>“Agregar a inicio”</b>.
-    </div>
     <script>
+      /* Actualización automática: si se publicó una versión nueva, la app se recarga sola
+         (GitHub Pages y el iPhone «agregado a inicio» pueden seguir mostrando la versión anterior). */
       (function () {
-        var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-        var instalada = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-        var cerrado = false; try { cerrado = localStorage.getItem('uenmer-aviso-instalar') === '1'; } catch (e) {}
-        if (ios && !instalada && !cerrado) document.getElementById('aviso-instalar').style.display = 'block';
-        // Evita el zoom con doble toque / pellizco en iPhone
-        document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
+        var actual = function () {
+          var s = document.querySelector('script[src*="/entry-"]');
+          return s ? s.getAttribute("src").split("/").pop() : null;
+        };
+        var revisar = function () {
+          var mio = actual();
+          if (!mio) return;
+          var base = location.pathname.indexOf("/uenmer") === 0 ? "/uenmer" : "";
+          fetch(base + "/index.html?v=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.ok ? r.text() : ""; })
+            .then(function (html) {
+              var m = html.match(/entry-[a-z0-9]+\.js/);
+              if (!m || m[0] === mio) return;
+              var k = "uenmer-recarga-" + m[0];
+              var n = +(sessionStorage.getItem(k) || 0);
+              if (n >= 2) return; // evita recargar en bucle si el navegador insiste en la copia vieja
+              sessionStorage.setItem(k, String(n + 1));
+              var u = new URL(location.href);
+              u.searchParams.set("v", String(Date.now())); // salta la copia guardada de la página
+              location.replace(u.toString());
+            })
+            .catch(function () {});
+        };
+        window.addEventListener("load", function () { setTimeout(revisar, 3000); });
+        document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") revisar(); });
+        setInterval(revisar, 5 * 60 * 1000);
       })();
     </script>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/_expo/static/js/web/__common-139c8545c4ec8acac66479276409e4a0.js" defer></script><script src="/_expo/static/js/web/entry-a9cc62a328990f72c1c3feaad29fc33b.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/_expo/static/js/web/__common-117b38baa9c38f3b49bf3d1f8d777edd.js" defer></script><script src="/_expo/static/js/web/entry-bb12b31e97a8c3ba9d4fa11e26707662.js" defer></script>
 </body>
 </html>
